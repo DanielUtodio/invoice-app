@@ -1,75 +1,89 @@
-# React + TypeScript + Vite
+Invoice Management App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive invoice management application built with React (TypeScript) and Redux Toolkit. It supports full CRUD operations, invoice status management, filtering, and theme switching.
 
-Currently, two official plugins are available:
+Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+https://invoice-app-one-lemon.vercel.app/
 
-## React Compiler
+Repository
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+https://github.com/DanielUtodio/invoice-app
 
-Note: This will impact Vite dev & build performances.
+Features
+Create, read, update, and delete invoices
+Save invoices as draft
+Mark invoices as paid
+Filter invoices by status (All, Draft, Pending, Paid)
+Responsive layout across mobile, tablet, and desktop
+Light and dark theme support using Redux + persistence
+Modal-based invoice creation and editing
+Delete confirmation modal
+Tech Stack
+React + TypeScript (TSX)
+Redux Toolkit
+Redux Persist
+React Router (v6.4+)
+Tailwind CSS
+Vite
+Setup Instructions
 
-## Expanding the ESLint configuration
+Clone the repository and install dependencies:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+git clone https://github.com/DanielUtodio/invoice-app.git
+cd invoice-app
+npm install
+npm run dev
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+To build for production:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+npm run build
+Architecture
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+The application follows a feature-based structure for scalability and clarity:
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+features/ contains Redux slices grouped by domain (invoices, filter, theme)
+components/ contains reusable UI elements (cards, modals, layout, sidebar)
+pages/ represents route-level views
+app/store.ts handles Redux store configuration and persistence
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Global state is managed with Redux Toolkit, while UI-specific state (such as modal visibility) is handled locally using React state.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+State Management
+
+Global state includes:
+
+Invoices (CRUD operations and status updates)
+Filter (status-based filtering)
+Theme (light/dark mode)
+
+Redux Persist is used to retain state across page reloads.
+
+Local state is used for:
+
+Modal visibility (create/edit/delete flows)
+Trade-offs
+Redux Toolkit was chosen over React Context for better scalability and separation of concerns.
+Data is stored locally using Redux Persist instead of a backend to simplify deployment within the project scope.
+A single reusable modal handles both create and edit operations to reduce duplication.
+Accessibility
+Semantic HTML elements are used where applicable
+Interactive elements use proper <button> elements
+Form inputs are associated with labels
+Color contrast is considered for both light and dark themes
+
+Planned improvements:
+
+Focus trapping within modals
+ESC key support for closing modals
+Enhanced keyboard navigation
+Known Limitations
+No backend integration (data stored locally)
+Form validation can be extended further
+Accessibility features can be improved (focus management, ARIA roles)
+Future Improvements
+Backend integration (Node/Express or Next.js API)
+Stronger form validation and error handling
+Improved accessibility compliance
+Better mobile responsiveness and layout refinements
+UI polish and animations

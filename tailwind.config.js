@@ -1,5 +1,6 @@
 // tailwind.config.js
 module.exports = {
+  darkMode: 'class',
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
@@ -11,6 +12,9 @@ module.exports = {
         'invoice-text-light': '#888EB0', // Secondary text
         'invoice-pending-bg': 'rgba(255, 143, 0, 0.06)', // Status background
         'invoice-pending-text': '#FF8F00', // Status text
+        'dark-bg-paper': '#1E2139',      // The color of the invoice cards in dark mode
+        'dark-bg-main': '#141625',       // The main background
+        'dark-text-white': '#DFE3FA',
       },
       fontFamily: {
         'spartan': ['League Spartan', 'sans-serif'], // The font used in the design

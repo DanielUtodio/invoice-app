@@ -61,3 +61,12 @@ export default function InvoiceCard({ invoice }: Props) {
     </Link>
   );
 }
+
+{/* <div className="bg-white dark:bg-dark-bg-paper transition-colors duration-300 p-6 rounded-lg shadow-sm">
+  <h3 className="text-gray-900 dark:text-white font-bold">
+    <span className="text-invoice-text-light">#</span>RT3080
+  </h3>
+  <p className="text-invoice-text-light dark:text-dark-text-white">
+    Jensen Huang
+  </p>
+</div> */}
